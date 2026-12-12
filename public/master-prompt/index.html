@@ -58,7 +58,7 @@ textarea{width:100%;padding:12px;border:1px solid var(--edge);border-radius:var(
 summary{cursor:pointer;width:fit-content}
 details p{margin-top:var(--xs);color:var(--body);overflow-wrap:anywhere}
 code{font-size:14px}
-@media(max-width:480px){:root{--lg:36px;--md:24px}button{padding:0 12px}.actions{gap:12px}}
+@media(max-width:480px){:root{--lg:36px;--md:24px}button{padding:0 12px}.actions{gap:12px;font-size:14px}}
 </style>
 <main>
 <a class="author" href="https://www.owengretzinger.com/"><img src="owen.jpg" alt="" width="32" height="32">Owen Gretzinger</a>
@@ -81,12 +81,14 @@ code{font-size:14px}
 <section id="ready" hidden>
 <div class="lead">
 <h2 tabindex="-1">Install the skill</h2>
-<p>Paste these instructions into Claude Code or Codex.</p>
+<p>Copy and paste the install request into Claude Code or Codex.</p>
 </div>
-<div class="actions"><button id="copy">Copy instructions</button><a class="button" href="the-master-prompt.zip" download>Download ZIP</a></div>
+<div class="actions"><button id="copy">Copy install request</button><a class="button" href="SKILL.md" download="SKILL.md">Download SKILL.md</a></div>
 <textarea hidden rows="5" aria-label="Installation instructions" readonly></textarea>
 <details><summary>Install manually</summary>
-<p>Unzip the folder into <code>~/.agents/skills/</code> for Codex or <code>~/.claude/skills/</code> for Claude Code. Open a new session and type <code>$the-master-prompt</code> in Codex or <code>/the-master-prompt</code> in Claude Code.</p>
+<p><strong>Claude Code</strong> · Save the file as <code>~/.claude/skills/the-master-prompt/SKILL.md</code>. In a new session, type <code>/the-master-prompt</code>.</p>
+<p><strong>Codex</strong> · Save the file as <code>~/.agents/skills/the-master-prompt/SKILL.md</code>. In a new session, type <code>$the-master-prompt</code>.</p>
+<p>To keep Codex from running the skill automatically, <a href="the-master-prompt.zip" download>download the ZIP</a> and extract the folder into <code>~/.agents/skills/</code> instead. It includes the manual invocation setting.</p>
 <p>The prompt asks your agent to read project history and make changes. Try it on a branch first.</p></details>
 </section>
 <figure>
@@ -99,16 +101,14 @@ code{font-size:14px}
 const $ = selector => document.querySelector(selector)
 const input = $('#link'), error = $('#error'), instructions = $('textarea')
 const original = '2131496499033022704'
-const quote = '' // Optional exact post ID once the quote is live.
+const quote = '2131573933011083694'
 function matches(value) {
   let url
   try { url = new URL(value.trim()) } catch { return false }
   if (!/^https?:$/.test(url.protocol) || !/^(?:(?:www|mobile)\.)?(?:x|twitter)\.com$/.test(url.host) || url.username || url.password) return false
   const parts = url.pathname.match(/^\/(owengretzinger|i(?:\/web)?)\/status\/(\d{19})\/?$/i)
   if (!parts) return false
-  const [, user, id] = parts
-  if (id === original || id === quote) return true
-  return !quote && user.toLowerCase() === 'owengretzinger' && id > original
+  return parts[2] === original || parts[2] === quote
 }
 function check(value) {
   if (!matches(value)) {
@@ -118,8 +118,8 @@ function check(value) {
   input.value = ''
   $('#gate').hidden = true
   $('#ready').hidden = false
-  const address = location.protocol === 'file:' ? 'https://www.owengretzinger.com/master-prompt/the-master-prompt.zip' : $('.button').href
-  instructions.value = 'Install this personal skill after reviewing both files. Don’t overwrite or run it. Tell me how to use it.\n' + address
+  const address = location.protocol === 'file:' ? 'https://www.owengretzinger.com/master-prompt/SKILL.md' : $('.button').href
+  instructions.value = `Review ${address} and install it as a personal skill named the-master-prompt. Don’t overwrite existing files or run the skill. In Codex, also set policy.allow_implicit_invocation to false in the skill’s agents/openai.yaml. Tell me how to invoke it.`
   $('h2[tabindex]').focus()
 }
 input.oninput = () => check(input.value)
