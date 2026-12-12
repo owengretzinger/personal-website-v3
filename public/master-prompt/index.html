@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+if (location.pathname.endsWith('/master-prompt')) {
+  const base = document.createElement('base')
+  base.href = location.pathname + '/'
+  document.head.append(base)
+}
+</script>
+<title>/the-master-prompt by @gabriel1 · Owen Gretzinger</title>
+<meta name="description" content="Get Gabriel’s full master prompt as an agent skill.">
+<style>
+@font-face{font-family:Geist;src:url(geist-latin.woff2) format('woff2');font-weight:400 600;font-display:swap}
+:root{
+  --paper:white;--ink:#171717;--body:#39393e;--muted:#66666d;--line:#ebebed;--edge:#cdced2;
+  --focus:#146acd;--selection:#dcecff;--error:#aa2818;
+  --xs:8px;--sm:16px;--md:28px;--lg:48px;--radius:8px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--paper:#0a0a0a;--ink:#f4f4f5;--body:#c5c5ca;--muted:#99999f;--line:#262628;--edge:#464648;
+    --focus:#77b6ff;--selection:#19395c;--error:#ff998f}
+}
+*{box-sizing:border-box}
+::selection{background:var(--selection);color:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+body{margin:0;background:var(--paper);color:var(--body);font:400 16px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:600px;margin:auto;padding:clamp(32px,8vw,100px) 20px 48px}
+h1,h2,p,blockquote,figure{margin:0}
+h1,h2,strong{font-weight:550;color:var(--ink);text-wrap:balance}
+p,blockquote{text-wrap:pretty}
+h1{font-size:clamp(28px,6vw,36px);letter-spacing:-.04em;line-height:1.2}
+h2{font-size:18px;letter-spacing:-.025em;line-height:1.3}
+a,summary{color:inherit;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
+a:hover,summary:hover{text-decoration-color:currentColor}
+.author{display:inline-flex;vertical-align:top;align-items:center;gap:var(--xs);font-size:15px;font-weight:500;text-decoration:none;color:var(--ink)}
+.author:hover{text-decoration:underline}
+img{border-radius:var(--radius)}
+header{display:grid;gap:var(--xs);margin-top:var(--md)}
+section{display:grid;gap:var(--sm);margin-top:var(--lg)}
+.lead{display:grid;gap:var(--xs)}
+svg{vertical-align:-2px;flex:none}
+.field{display:flex;border:1px solid var(--edge);border-radius:12px;padding:5px;gap:var(--xs)}
+.field:focus-within{border-color:var(--focus)}
+input,button,textarea{color:inherit;font:inherit;background:none;border:none}
+input{min-width:0;flex:1;padding:0 0 0 10px;caret-color:var(--focus);outline:none!important}
+input::placeholder{color:var(--muted)}
+button{display:inline-flex;align-items:center;justify-content:center;gap:var(--xs);min-height:42px;padding:0 16px;background:var(--ink);color:var(--paper);border-radius:var(--radius);font-size:15px;font-weight:550;cursor:pointer}
+button:hover{opacity:.87}
+#error{color:var(--error);font-size:14px}
+#error:empty,[hidden]{display:none}
+figure{margin-top:var(--lg);padding-top:var(--md);border-top:1px solid var(--line);display:grid;gap:var(--xs)}
+blockquote{font-size:18px;line-height:1.45;letter-spacing:-.02em;color:var(--body)}
+blockquote + blockquote{padding-top:var(--xs)}
+figcaption,details,textarea{font-size:14px;color:var(--muted)}
+.actions{display:flex;gap:var(--sm);align-items:center;flex-wrap:wrap;font-size:15px}
+textarea{width:100%;padding:12px;border:1px solid var(--edge);border-radius:var(--radius);resize:vertical;color:var(--body)}
+summary{cursor:pointer;width:fit-content}
+details p{margin-top:var(--xs);color:var(--body);overflow-wrap:anywhere}
+code{font-size:14px}
+@media(max-width:480px){:root{--lg:36px;--md:24px}button{padding:0 12px}.actions{gap:12px}}
+</style>
+<main>
+<a class="author" href="https://www.owengretzinger.com/"><img src="owen.jpg" alt="" width="32" height="32">Owen Gretzinger</a>
+<header>
+<h1>/the-master-prompt</h1>
+<p>I turned <a href="https://x.com/gabriel1/status/2130749150522114306" target="_blank" rel="noopener">@gabriel1’s 3,464-word article</a> into a skill for Claude Code and Codex.</p>
+</header>
+<section id="gate">
+<div class="lead">
+<h2>Get the skill</h2>
+<p>On my X post, tap <strong>Share</strong> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M3 14v5q0 2 2 2h14q2 0 2-2v-5"/></svg> then <strong>Copy link</strong>.</p>
+</div>
+<div class="field">
+<input type="url" aria-label="X post link" placeholder="X post link" autocomplete="off" autocapitalize="none" spellcheck="false" id="link">
+<button id="paste">Paste link</button>
+</div>
+<p id="error" role="status"></p>
+<noscript>Enable JavaScript to check the link.</noscript>
+</section>
+<section id="ready" hidden>
+<div class="lead">
+<h2 tabindex="-1">Install the skill</h2>
+<p>Paste these instructions into Claude Code or Codex.</p>
+</div>
+<div class="actions"><button id="copy">Copy instructions</button><a class="button" href="the-master-prompt.zip" download>Download ZIP</a></div>
+<textarea hidden rows="5" aria-label="Installation instructions" readonly></textarea>
+<details><summary>Install manually</summary>
+<p>Unzip the folder into <code>~/.agents/skills/</code> for Codex or <code>~/.claude/skills/</code> for Claude Code. Open a new session and type <code>$the-master-prompt</code> in Codex or <code>/the-master-prompt</code> in Claude Code.</p>
+<p>The prompt asks your agent to read project history and make changes. Try it on a branch first.</p></details>
+</section>
+<figure>
+<blockquote>“read every single prompt i ever wrote about this project. every thread, every message, every note, transcripts, comments, everything you can find.”</blockquote>
+<blockquote>“like 90% of the things i've said probably don't matter for the real goal. find the 10% that does and only think about that.”</blockquote>
+<figcaption>From section 1, “first, really understand my intent”</figcaption>
+</figure>
+</main>
+<script>
+const $ = selector => document.querySelector(selector)
+const input = $('#link'), error = $('#error'), instructions = $('textarea')
+const original = '2131496499033022704'
+const quote = '' // Optional exact post ID once the quote is live.
+function matches(value) {
+  let url
+  try { url = new URL(value.trim()) } catch { return false }
+  if (!/^https?:$/.test(url.protocol) || !/^(?:(?:www|mobile)\.)?(?:x|twitter)\.com$/.test(url.host) || url.username || url.password) return false
+  const parts = url.pathname.match(/^\/(owengretzinger|i(?:\/web)?)\/status\/(\d{19})\/?$/i)
+  if (!parts) return false
+  const [, user, id] = parts
+  if (id === original || id === quote) return true
+  return !quote && user.toLowerCase() === 'owengretzinger' && id > original
+}
+function check(value) {
+  if (!matches(value)) {
+    error.textContent = value ? 'Use the link to my X post about this skill.' : ''
+    return
+  }
+  input.value = ''
+  $('#gate').hidden = true
+  $('#ready').hidden = false
+  const address = location.protocol === 'file:' ? 'https://www.owengretzinger.com/master-prompt/the-master-prompt.zip' : $('.button').href
+  instructions.value = 'Install this personal skill after reviewing both files. Don’t overwrite or run it. Tell me how to use it.\n' + address
+  $('h2[tabindex]').focus()
+}
+input.oninput = () => check(input.value)
+$('#paste').onclick = async () => {
+  if (input.value && matches(input.value)) return check(input.value)
+  try {
+    const text = await navigator.clipboard.readText()
+    if (text) return check(text)
+  } catch {}
+  error.textContent = 'Press and hold or right-click in the field and choose Paste.'
+  input.focus()
+}
+$('#copy').onclick = async event => {
+  const button = event.currentTarget
+  try {
+    await navigator.clipboard.writeText(instructions.value)
+    button.style.minWidth = button.getBoundingClientRect().width + 'px'
+    button.textContent = 'Copied'
+  } catch {
+    instructions.hidden = false
+    instructions.style.height = instructions.scrollHeight + 2 + 'px'
+    instructions.focus()
+    instructions.select()
+    button.textContent = 'Select text'
+  }
+}
+</script>
+</html>

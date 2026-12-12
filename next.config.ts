@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      { source: "/master-prompt", destination: "/master-prompt/index.html" },
+    ];
+  },
   images: {
     remotePatterns: [
       {
